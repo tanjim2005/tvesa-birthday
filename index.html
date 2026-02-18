@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Birthday Tvesa 🎂</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: black;
+    color: white;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .screen {
+    display: none;
+    height: 100vh;
+    padding-top: 18vh;
+    animation: fadeIn 1.5s ease forwards;
+  }
+
+  .active { display: block; }
+
+  h1 { font-size: 3rem; }
+  h2 { font-weight: normal; }
+  p { max-width: 600px; margin: 20px auto; font-size: 18px; line-height: 1.6; }
+
+  button {
+    margin-top: 30px;
+    padding: 14px 28px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #ff4da6, #7b5cff);
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255, 77, 166, 0.6);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px rgba(255, 77, 166, 0.9);
+  }
+
+  /* Stars */
+  .star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    animation: twinkle 3s infinite;
+  }
+
+  @keyframes twinkle {
+    0%,100% {opacity: 0.2;} 50% {opacity: 1;}
+  }
+
+  /* Floating hearts */
+  .heart {
+    position: absolute;
+    color: #ff4da6;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+  }
+
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  /* Candle */
+  .candle {
+    width: 20px;
+    height: 80px;
+    background: #ffcc66;
+    margin: 40px auto 20px auto;
+    border-radius: 5px;
+    position: relative;
+  }
+
+  .flame {
+    width: 15px;
+    height: 25px;
+    background: radial-gradient(circle, #ffdd33, #ff8800);
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    border-radius: 50%;
+    animation: flicker 0.3s infinite alternate;
+  }
+
+  @keyframes flicker {
+    0% { transform: translateX(-50%) rotate(43deg) scale(1); opacity: 0.8; }
+    50% { transform: translateX(-48%) rotate(47deg) scale(1.1); opacity: 1; }
+    100% { transform: translateX(-52%) rotate(44deg) scale(0.9); opacity: 0.7; }
+  }
+
+  .hidden { display: none; }
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="music" src="music.mp3" loop></audio>
+
+<!-- Intro -->
+<div id="intro" class="screen active">
+  <h1>🎬 In a world...</h1>
+  <h2>Where someone amazing named <b>Tvesa</b> was born ✨</h2>
+  <button onclick="startJourney()">Start Journey</button>
+</div>
+
+<!-- Game -->
+<div id="game" class="screen">
+  <h1>🎮 Level 1 Unlocked</h1>
+  <h2>You're going to discover a beautiful memory 💫</h2>
+  <button onclick="next('story')">Next Level</button>
+</div>
+
+<!-- Story -->
+<div id="story" class="screen">
+  <h1>📖 Our Story</h1>
+  <h2>We completed our Public Speaking 1 course together ❤️</h2>
+  <button onclick="next('timeline')">Turn Page</button>
+</div>
+
+<!-- Timeline -->
+<div id="timeline" class="screen">
+  <h1>⏳ Time Travel</h1>
+  <h2>Past memories → Present smile → Future dreams together✨<br>Forget about the past, you can’t change it. <br>Forget about the future, you can’t predict it. <br>Forget about the present, I didn’t get you one. <br>Happy birthday!</h2>
+  <button onclick="next('quote')">Continue</button>
+</div>
+
+<!-- Quote Page -->
+<div id="quote" class="screen">
+  <h1>✨ For You, Tvesa</h1>
+  <p>
+    You are brighter than the stars ✨,<br>
+    Beautiful than the moon 🌙,<br>
+    Mysterious than the universe 🌌,<br>
+    Precious than all the treasures 💎.
+  </p>
+  <button onclick="next('final')">Next</button>
+</div>
+
+<!-- Final Galaxy -->
+<div id="final" class="screen">
+  <h1>🌌 Happy Birthday, Tvesa 🎂</h1>
+  <h2>You are Brightest star in this universe 💖</h2>
+  <button onclick="next('candle')">Light the Cake Candle 🕯️</button>
+</div>
+
+<!-- Candle Page -->
+<div id="candle" class="screen">
+  <div class="candle" onclick="blowCandle()">
+    <div id="flame" class="flame"></div>
+  </div>
+  <h2>Tap the candle to blow it 🕯️</h2>
+</div>
+
+<!-- Love Letter -->
+<div id="letter" class="screen">
+  <h1>💌 A Letter For You</h1>
+  <p>
+    Many many happy returns of the day.<br>
+    Count your life by smiles, not tears.<br>
+    Count your age by friends, not years.<br><br>
+    Thank you for being such a beautiful part of my life.
+    May your days always be filled with happiness,
+    love, and endless dreams coming true.
+  </p>
+  <h2>✨ Happy Birthday Once Again, Tvesa ✨</h2>
+</div>
+
+<script>
+function startJourney() {
+  document.getElementById('music').play();
+  next('game');
+}
+
+function next(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (id === 'final' || id === 'letter') createHearts();
+}
+
+function blowCandle() {
+  document.getElementById('flame').classList.add('hidden');
+  setTimeout(() => next('letter'), 800);
+}
+
+// stars
+for (let i = 0; i < 120; i++) {
+  let star = document.createElement('div');
+  star.className = 'star';
+  star.style.top = Math.random() * 100 + 'vh';
+  star.style.left = Math.random() * 100 + 'vw';
+  star.style.animationDuration = (2 + Math.random() * 3) + 's';
+  document.body.appendChild(star);
+}
+
+function createHearts() {
+  setInterval(() => {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '❤';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = 16 + Math.random() * 24 + 'px';
+    heart.style.animationDuration = 4 + Math.random() * 3 + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
